@@ -8,42 +8,72 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0a0a0a;color:#f5f0e1}
-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:2px solid #c9a227;background:#111}
-header img{width:46px;height:46px;border-radius:10px}header h1{font-size:19px;margin:0;color:#e8c85a}
-.selo{margin-left:auto;background:#c9a227;color:#111;font-weight:700;border-radius:20px;padding:3px 12px;font-size:13px}
-main{max-width:760px;margin:0 auto;padding:16px}
-.card{background:#161616;border:1px solid #333;border-radius:16px;padding:18px;margin-bottom:14px}
-h2{color:#e8c85a;margin:4px 0 10px;font-size:20px}label{display:block;margin:12px 0 5px;font-weight:600}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#0f0f0f;color:#fff;font-size:16px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:#c9a227;color:#111;font-weight:800;font-size:16px;margin-top:16px;cursor:pointer}
-button.sec{background:#262626;color:#e8c85a;border:1px solid #c9a227}
-.op{display:block;width:100%;text-align:left;background:#1e1e1e;color:#f5f0e1;border:1px solid #444;font-weight:500;margin-top:10px}
-.op.sel{border-color:#c9a227;background:#2b2410}
-.bar{height:10px;background:#262626;border-radius:6px;overflow:hidden;margin:8px 0 2px}
-.bar i{display:block;height:100%;background:#c9a227}
-.dim{margin:10px 0}.dim b{display:flex;justify-content:space-between;font-size:14px}
-.aviso{background:#241d08;border:1px solid #c9a227;border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
-.erro{color:#ff8a8a;min-height:20px;margin-top:8px}.ok{color:#9be29b}
-.oculto{display:none!important}.peq{font-size:13px;color:#bbb;line-height:1.5}
-li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13px;padding:20px}
-#perg-texto{cursor:pointer}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#2b2410 0,transparent 55%),#0a0a0a;color:#f5f0e1;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #6d5a16;background:rgba(17,17,17,.96)}
+header img{width:40px;height:40px;border-radius:10px}header h1{font-size:clamp(15px,2.4vw,20px);line-height:1.15;margin:0;color:#e8c85a}
+.selo{margin-left:auto;background:#c9a227;color:#111;font-weight:800;border-radius:20px;padding:3px 11px;font-size:13px}
+main{flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;padding:12px}
 body.admin main{max-width:1180px}
-#tela-admin{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
-#admin-menu{position:sticky;top:14px;background:#161616;border:1px solid #333;border-radius:16px;padding:14px}
-#admin-menu h2{font-size:16px}
-#admin-menu button{text-align:left;background:#262626;color:#f5f0e1;border:1px solid #444;margin-top:8px;padding:13px}
-#admin-menu button.ativo{background:#c9a227;color:#111;border-color:#c9a227}
-.acoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.acoes button{margin-top:10px;padding:12px 8px;font-size:14px}
+.card{background:linear-gradient(160deg,#1a1a1a,#121212);border:1px solid #383838;border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+h2{color:#e8c85a;margin:2px 0 8px;font-size:clamp(19px,3vw,24px)}label{display:block;margin:12px 0 5px;font-weight:650}
+input{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #484848;background:#0d0d0d;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#c9a227;box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(180deg,#e0bc3c,#c9a227);color:#111;font-weight:800;font-size:16px;margin-top:14px;cursor:pointer}
+button.sec{background:#242424;color:#e8c85a;border:1px solid #8a741f}
 button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
-@media(max-width:860px){#tela-admin{display:block}#admin-menu{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px;margin-bottom:14px}#admin-menu h2{display:none}#admin-menu button{width:auto;white-space:nowrap;margin:0;padding:11px 14px}.acoes{grid-template-columns:1fr}}
-@media print{header,footer,#admin-menu,#tela-candidato,.acoes,button{display:none!important}body{background:#fff;color:#111}main{max-width:none}.card{border:0;background:#fff;color:#111}h2{color:#111}.aviso{background:#fff;color:#111}}
-.tag{display:inline-block;background:#2b2410;border:1px solid #c9a227;color:#e8c85a;border-radius:16px;padding:2px 10px;margin:2px;font-size:13px}
+.op{display:block;width:100%;text-align:left;background:#1e1e1e;color:#f5f0e1;border:1px solid #444;font-weight:500;margin-top:9px;padding:13px}
+.op.sel{border-color:#c9a227;background:#2b2410}
+.bar{height:9px;background:#262626;border-radius:6px;overflow:hidden;margin:7px 0 2px}.bar i{display:block;height:100%;background:#c9a227}
+.dim{margin:9px 0}.dim b{display:flex;justify-content:space-between;font-size:14px}
+.aviso{background:#241d08;border:1px solid #8a741f;border-radius:12px;padding:11px 12px;font-size:14px;line-height:1.45}
+.nota{margin-top:12px;color:#cbbd8d;font-size:12.5px;line-height:1.4;text-align:center}
+.erro{color:#ff8a8a;min-height:18px;margin-top:7px}.ok{color:#9be29b}
+.oculto{display:none!important}.peq{font-size:13px;color:#bbb;line-height:1.45}
+li{margin:6px 0;line-height:1.45}footer{flex:0 0 auto;text-align:center;color:#8f8f8f;font-size:12px;padding:5px 10px 7px}
+#perg-texto{cursor:pointer}
+#tela-candidato{height:100%;min-height:0}#tela-candidato>.card{height:100%;overflow-y:auto;scrollbar-width:thin}
+#tela-admin{height:100%;min-height:0;display:grid;grid-template-columns:222px minmax(0,1fr);gap:14px;align-items:stretch}
+#admin-menu{background:linear-gradient(180deg,#191919,#111);border:1px solid #383838;border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+#admin-menu h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#cbbd8d}
+#admin-menu button{text-align:left;background:#242424;color:#f5f0e1;border:1px solid #444;margin-top:8px;padding:13px}
+#admin-menu button.ativo{background:linear-gradient(180deg,#e0bc3c,#c9a227);color:#111;border-color:#c9a227}
+#admin-painel{min-height:0;height:100%}
+.admin-secao{height:100%;min-height:0;overflow-y:auto;scrollbar-width:thin}
+#admin-gerar{display:flex;flex-direction:column;justify-content:center}
+#admin-gerar .interno{width:min(620px,100%);margin:0 auto}
+.cabecalho-secao{display:flex;align-items:center;gap:12px}.cabecalho-secao h2{flex:1}.cabecalho-secao button{width:auto;margin:0;padding:10px 14px;font-size:14px;white-space:nowrap}
+.acoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.acoes button{margin-top:10px;padding:11px 8px;font-size:14px}
+#lista .card{margin-top:10px;padding:14px;box-shadow:none}
+#admin-tutorial video{width:100%;max-height:48dvh;border-radius:13px;background:#000}
+.tag{display:inline-block;background:#2b2410;border:1px solid #8a741f;color:#e8c85a;border-radius:16px;padding:2px 10px;margin:2px;font-size:13px}
+@media(max-width:860px){
+ header{padding:7px 10px}header img{width:36px;height:36px}header h1{font-size:15px}
+ main{padding:9px}footer{padding:3px 8px 5px}
+ #tela-admin{display:flex;flex-direction:column;gap:9px}
+ #admin-menu{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:7px;border-radius:15px}
+ #admin-menu h2{display:none}
+ #admin-menu button{margin:0;padding:10px 3px;text-align:center;font-size:12.5px;line-height:1.15;white-space:normal}
+ #admin-painel{flex:1;min-height:0;height:auto}
+ .card{padding:15px;border-radius:16px}
+ #admin-gerar{justify-content:flex-start;padding-top:18px}
+ .acoes{grid-template-columns:1fr}
+ .cabecalho-secao{align-items:flex-start}.cabecalho-secao button{padding:9px 10px;font-size:13px}
+ #admin-tutorial video{max-height:38dvh}
+}
+@media(max-height:620px){.card{padding:13px}label{margin-top:8px}input{padding:10px 12px}button{padding:12px;margin-top:10px}}
+@media print{
+ html,body{height:auto}body{display:block;overflow:visible;background:#fff;color:#111}
+ header,footer,#admin-menu,#tela-candidato,.acoes,button{display:none!important}
+ main{max-width:none;padding:0}#tela-admin{display:block;height:auto}#admin-painel{height:auto}
+ .admin-secao{display:none!important}#detalhe{display:block!important;height:auto;overflow:visible}
+ .card{border:0;background:#fff;color:#111;box-shadow:none}h2{color:#111}.aviso{background:#fff;color:#111}
+}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v5</span></header>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v6</span></header>
 <main>
 <section id="tela-candidato" class="oculto">
  <div class="card" id="cand-inicio">
@@ -74,26 +104,25 @@ button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
 <section id="tela-admin">
  <nav id="admin-menu"><h2>Administração</h2>
   <button class="ativo" onclick="irAdmin('admin-gerar',this)">🔗 Gerar link</button>
-  <button onclick="irAdmin('admin-resultados',this)">👥 Candidatos e resultados</button>
+  <button onclick="irAdmin('admin-resultados',this)">👥 Resultados</button>
   <button onclick="irAdmin('admin-info',this)">ℹ️ Informações</button>
   <button onclick="irAdmin('admin-tutorial',this)">▶ Aprenda comigo</button>
  </nav>
  <div id="admin-painel">
-  <div class="aviso" style="margin-bottom:14px">🔓 Painel sem login, do jeito pedido: abre direto. <b>Limite:</b> quem tiver o endereço deste painel também entra e vê os resultados — não compartilhe este endereço. Compartilhe só o link individual do candidato.</div>
-  <div class="card" id="admin-gerar">
+  <div class="card admin-secao" id="admin-gerar"><div class="interno">
    <h2>Gerar link do candidato</h2>
    <label>Nome do candidato (opcional)</label><input id="n-nome">
    <label>Cargo / vaga (opcional)</label><input id="n-cargo">
    <button onclick="gerarLink()">Gerar link individual</button>
    <div id="link-gerado"></div>
-  </div>
-  <div class="card" id="admin-resultados">
-   <h2>Candidatos e resultados</h2>
-   <button class="sec" onclick="listar()">Atualizar lista</button>
+   <p class="nota">🔓 Painel sem login: não compartilhe o endereço do painel. Envie ao candidato só o link individual.</p>
+  </div></div>
+  <div class="card admin-secao oculto" id="admin-resultados">
+   <div class="cabecalho-secao"><h2>Candidatos e resultados</h2><button class="sec" onclick="listar()">Atualizar</button></div>
    <div id="lista" style="margin-top:12px"></div>
   </div>
-  <div class="card oculto" id="detalhe"></div>
-  <div class="card" id="admin-tutorial"><h2>▶ Aprenda comigo — tutorial do administrador</h2>
+  <div class="card admin-secao oculto" id="detalhe"></div>
+  <div class="card admin-secao oculto" id="admin-tutorial"><h2>▶ Aprenda comigo — tutorial do administrador</h2>
    <p>Assista ao vídeo: ele mostra, na tela real do sistema e apontando cada botão, como criar o link do candidato, como enviar, como ver o resultado e as notas, como imprimir ou gerar o PDF e como apagar para limpar o servidor.</p>
    <video controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000" src="tutorial-analise-perfil.mp4"></video>
    <ol>
@@ -104,7 +133,7 @@ button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
     <li><b>Imprimir / PDF:</b> toque em <b>Imprimir / gerar PDF</b> no resultado.</li>
     <li><b>Apagar:</b> toque em <b>Apagar</b> e confirme para limpar do servidor. Apagar não tem volta.</li>
    </ol></div>
-  <div class="card" id="admin-info"><h2>Informações</h2><div class="aviso">⚠️ Esta análise mostra <b>perfil comportamental para a entrevista</b> (jeito de trabalhar, comunicar e lidar com situações). Ele <b>não é diagnóstico de saúde</b>, não avalia doença nem deficiência e <b>não substitui avaliação profissional</b>. A decisão de contratação deve considerar a entrevista, a experiência e as exigências reais da vaga.</div></div>
+  <div class="card admin-secao oculto" id="admin-info"><h2>Informações</h2><div class="aviso" style="margin-bottom:10px">🔓 <b>Painel sem login:</b> quem tiver o endereço deste painel também entra e vê os resultados. Não compartilhe este endereço; compartilhe só o link individual do candidato.</div><div class="aviso">⚠️ Esta análise mostra <b>perfil comportamental para a entrevista</b> (jeito de trabalhar, comunicar e lidar com situações). Ele <b>não é diagnóstico de saúde</b>, não avalia doença nem deficiência e <b>não substitui avaliação profissional</b>. A decisão de contratação deve considerar a entrevista, a experiência e as exigências reais da vaga.</div></div>
  </div>
 </section>
 </main>
@@ -212,9 +241,9 @@ function interpretar(s){
  return {perfil:perfil,descricao:descricao,comoTratar:comoTratar,fortes:fortes.map(function(k){return DIMS[k];}),atencao:atencao.map(function(k){return DIMS[k];}),alertas:alertas};
 }
 var cacheLista=null;
-function irAdmin(id,btn){document.querySelectorAll("#admin-menu button").forEach(function(b){b.classList.remove("ativo");});if(btn)btn.classList.add("ativo");var el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+function irAdmin(id,btn){document.querySelectorAll("#admin-menu button").forEach(function(b){b.classList.remove("ativo");});if(btn)btn.classList.add("ativo");document.querySelectorAll(".admin-secao").forEach(function(sec){sec.classList.toggle("oculto",sec.id!==id);});var el=$(id);if(el)el.scrollTop=0;}
 function imprimirResultado(i){verDetalhe(i);setTimeout(function(){window.print();},350);}
-function apagarResultado(i){var x=cacheLista.resultados[i];if(!confirm("Apagar de vez o resultado de "+x.nome+"? Isso limpa do servidor e não tem volta."))return;rpc("perfil_apagar_aberto",{p_id:x.id,p_tipo:"resultado"}).then(function(){$("detalhe").classList.add("oculto");listar();}).catch(function(e){alert("Não consegui apagar: "+e.message+" (se acabou de atualizar, falta rodar o SQL da v3)");});}
+function apagarResultado(i){var x=cacheLista.resultados[i];if(!confirm("Apagar de vez o resultado de "+x.nome+"? Isso limpa do servidor e não tem volta."))return;rpc("perfil_apagar_aberto",{p_id:x.id,p_tipo:"resultado"}).then(function(){irAdmin("admin-resultados",document.querySelectorAll("#admin-menu button")[1]);listar();}).catch(function(e){alert("Não consegui apagar: "+e.message+" (se acabou de atualizar, falta rodar o SQL da v3)");});}
 function apagarLink(id,nome){if(!confirm("Apagar de vez o link de "+(nome||"candidato")+"? Isso limpa do servidor e não tem volta."))return;rpc("perfil_apagar_aberto",{p_id:id,p_tipo:"link"}).then(listar).catch(function(e){alert("Não consegui apagar: "+e.message+" (se acabou de atualizar, falta rodar o SQL da v3)");});}
 function gerarLink(){
  var tok=Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
@@ -242,8 +271,10 @@ function verDetalhe(i){
  detalheAtual=i;
  var x=cacheLista.resultados[i],s=x.scores||{},it=interpretar(s),d=x.dados||{};
  var barras=Object.keys(DIMS).map(function(k){return '<div class="dim"><b><span>'+DIMS[k]+'</span><span>'+(s[k]||0)+'%</span></b><div class="bar"><i style="width:'+(s[k]||0)+'%"></i></div></div>';}).join("");
- $("detalhe").classList.remove("oculto");
- $("detalhe").innerHTML="<h2>"+esc(x.nome)+"</h2>"+
+ document.querySelectorAll(".admin-secao").forEach(function(sec){sec.classList.toggle("oculto",sec.id!=="detalhe");});
+ document.querySelectorAll("#admin-menu button").forEach(function(b,i){b.classList.toggle("ativo",i===1);});
+ $("detalhe").scrollTop=0;
+ $("detalhe").innerHTML='<button class="sec" style="width:auto;margin:0 0 12px;padding:10px 14px" onclick="irAdmin(\'admin-resultados\',document.querySelectorAll(\'#admin-menu button\')[1])">← Voltar aos resultados</button>'+"<h2>"+esc(x.nome)+"</h2>"+
   "<p><b>CPF:</b> "+esc(x.cpf)+"<br><b>Telefone:</b> "+esc(d.telefone||"")+"<br><b>Endereço:</b> "+esc(d.endereco||"")+"<br><b>Cargo pretendido:</b> "+esc(d.cargo||"")+"<br><b>Nascimento:</b> "+esc(d.nascimento||"")+"</p>"+
   "<h2>"+esc(it.perfil)+"</h2><p>"+esc(it.descricao)+"</p>"+barras+
   "<p><b>Pontos fortes:</b> "+(it.fortes.length?it.fortes.map(function(f){return '<span class="tag">'+esc(f)+"</span>";}).join(""):"—")+"</p>"+
@@ -252,7 +283,6 @@ function verDetalhe(i){
   "<p><b>Como tratar na entrevista:</b> "+esc(it.comoTratar)+"</p>"+
   '<div class="aviso">Perfil comportamental para apoiar a entrevista. Não é diagnóstico de saúde e não substitui avaliação profissional.</div>'+
   '<div class="acoes"><button class="sec" onclick="window.print()">🖨️ Imprimir / gerar PDF</button><button class="perigo" onclick="apagarResultado(detalheAtual)">🗑️ Apagar resultado</button></div>';
- $("detalhe").scrollIntoView({behavior:"smooth"});
 }
 if(!token){document.body.classList.add("admin");listar();}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
