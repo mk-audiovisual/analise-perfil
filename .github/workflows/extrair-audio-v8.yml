@@ -1,0 +1,30 @@
+name: extrair-audio-v8
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair 43 mp3 para audio e remover zip
+        run: |
+          set -e
+          rm -rf /tmp/audio-v8
+          mkdir -p /tmp/audio-v8 audio
+          unzip -o analise-v8-audio.zip -d /tmp/audio-v8
+          find /tmp/audio-v8 -type f -iname '*.mp3' ! -path '*/__MACOSX/*' ! -name '._*' -print
+          COUNT=$(find /tmp/audio-v8 -type f -iname '*.mp3' ! -path '*/__MACOSX/*' ! -name '._*' | wc -l)
+          echo "MP3 encontrados: $COUNT"
+          test "$COUNT" -eq 43
+          rm -f audio/*.mp3
+          find /tmp/audio-v8 -type f -iname '*.mp3' ! -path '*/__MACOSX/*' ! -name '._*' -exec cp -f {} audio/ \;
+          FINAL=$(ls audio/*.mp3 | wc -l)
+          echo "MP3 em audio: $FINAL"
+          test "$FINAL" -eq 43
+          rm -f analise-v8-audio.zip .github/workflows/extrair-audio-v8.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "v8: pasta audio com 43 mp3 extraidos do zip"
+          git push
