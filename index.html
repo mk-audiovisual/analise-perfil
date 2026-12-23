@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MK APPs — Análise de Perfil Comportamental</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0a0a0a;color:#f5f0e1}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:2px solid #c9a227;background:#111}
+header img{width:46px;height:46px;border-radius:10px}header h1{font-size:19px;margin:0;color:#e8c85a}
+.selo{margin-left:auto;background:#c9a227;color:#111;font-weight:700;border-radius:20px;padding:3px 12px;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#161616;border:1px solid #333;border-radius:16px;padding:18px;margin-bottom:14px}
+h2{color:#e8c85a;margin:4px 0 10px;font-size:20px}label{display:block;margin:12px 0 5px;font-weight:600}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#0f0f0f;color:#fff;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#c9a227;color:#111;font-weight:800;font-size:16px;margin-top:16px;cursor:pointer}
+button.sec{background:#262626;color:#e8c85a;border:1px solid #c9a227}
+.op{display:block;width:100%;text-align:left;background:#1e1e1e;color:#f5f0e1;border:1px solid #444;font-weight:500;margin-top:10px}
+.op.sel{border-color:#c9a227;background:#2b2410}
+.bar{height:10px;background:#262626;border-radius:6px;overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;background:#c9a227}
+.dim{margin:10px 0}.dim b{display:flex;justify-content:space-between;font-size:14px}
+.aviso{background:#241d08;border:1px solid #c9a227;border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
+.erro{color:#ff8a8a;min-height:20px;margin-top:8px}.ok{color:#9be29b}
+.oculto{display:none}.peq{font-size:13px;color:#bbb;line-height:1.5}
+li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13px;padding:20px}
+.tag{display:inline-block;background:#2b2410;border:1px solid #c9a227;color:#e8c85a;border-radius:16px;padding:2px 10px;margin:2px;font-size:13px}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v1</span></header>
+<main>
+<section id="tela-candidato" class="oculto">
+ <div class="card" id="cand-inicio">
+  <h2>Seja bem-vindo(a) 👋</h2>
+  <p>Que bom ter você aqui! Antes da nossa conversa, queremos te conhecer um pouquinho melhor: como você gosta de trabalhar, se comunicar e lidar com o dia a dia. Responda com calma, do seu jeito — não existe resposta certa ou errada.</p>
+  <p class="peq">São 20 perguntinhas rápidas, tipo uma conversa. No final aparece a confirmação. Fica tranquilo(a): é só para a gente se conhecer melhor.</p>
+  <label>Nome completo *</label><input id="c-nome" autocomplete="name">
+  <label>CPF *</label><input id="c-cpf" inputmode="numeric" placeholder="000.000.000-00">
+  <label>Telefone / WhatsApp *</label><input id="c-fone" inputmode="tel">
+  <label>Endereço (rua, número, bairro, cidade)</label><input id="c-end">
+  <label>Cargo pretendido</label><input id="c-cargo">
+  <label>Data de nascimento</label><input id="c-nasc" type="date">
+  <button onclick="comecar()">Começar</button>
+  <div class="erro" id="cand-erro"></div>
+ </div>
+ <div class="card oculto" id="cand-pergunta">
+  <p class="peq" id="prog-texto"></p><div class="bar"><i id="prog-barra" style="width:0%"></i></div>
+  <h2 id="perg-texto" style="margin-top:16px"></h2>
+  <div id="perg-ops"></div>
+  <button class="sec" onclick="voltarPergunta()">Voltar</button>
+ </div>
+ <div class="card oculto" id="cand-fim" style="text-align:center">
+  <h2>✅ Tudo certo, obrigado!</h2>
+  <p>Suas respostas chegaram para a nossa equipe. Foi um prazer te conhecer um pouco mais.</p>
+  <p class="peq">Pode fechar esta página e aguardar nosso contato. Até logo!</p>
+ </div>
+</section>
+<section id="tela-admin">
+ <div class="card" id="admin-login">
+  <h2>Área do administrador</h2>
+  <p class="peq">Entre com o login de administrador da Central MK para gerar link de candidato e ver os resultados.</p>
+  <label>Login</label><input id="a-login" autocomplete="username">
+  <label>Senha</label><input id="a-senha" type="password" autocomplete="current-password">
+  <button onclick="entrarAdmin()">Entrar</button>
+  <div class="erro" id="admin-erro"></div>
+ </div>
+ <div class="oculto" id="admin-painel">
+  <div class="card">
+   <h2>Gerar link do candidato</h2>
+   <label>Nome do candidato (opcional)</label><input id="n-nome">
+   <label>Cargo / vaga (opcional)</label><input id="n-cargo">
+   <button onclick="gerarLink()">Gerar link individual</button>
+   <div id="link-gerado"></div>
+  </div>
+  <div class="card">
+   <h2>Candidatos e resultados</h2>
+   <button class="sec" onclick="listar()">Atualizar lista</button>
+   <div id="lista" style="margin-top:12px"></div>
+  </div>
+  <div class="card oculto" id="detalhe"></div>
+ </div>
+</section>
+<div class="aviso">⚠️ Esta análise mostra <b>perfil comportamental para a entrevista</b> (jeito de trabalhar, comunicar e lidar com situações). Ele <b>não é diagnóstico de saúde</b>, não avalia doença nem deficiência e <b>não substitui avaliação profissional</b>. A decisão de contratação deve considerar a entrevista, a experiência e as exigências reais da vaga.</div>
+</main>
+<footer>Desenvolvedor: Claudinho Maceió · MK APPs</footer>
+<script>
+var SB_URL="https://pxgseazqbdsiqinrosio.supabase.co";
+var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4Z3NlYXpxYmRzaXFpbnJvc2lvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTMwNzksImV4cCI6MjExMjQ4OTA3OX0.D00byY4-gl_cq_DErYjOj2E335kQTkjDSz4e8VXgTPo";
+function rpc(fn,body){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){} if(!r.ok)throw new Error((j&&(j.message||j.hint))||t||("erro "+r.status));return j;});});}
+function sha256hex(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+var DIMS={lid:"Liderança",equ:"Trabalho em equipe",com:"Comunicação",res:"Responsabilidade",cal:"Calma sob pressão",ini:"Iniciativa",reg:"Regras e segurança",con:"Resolver conflito sem agressividade"};
+var PERGUNTAS=[
+{q:"No primeiro dia, ninguém te explicou direito o serviço. O que você faz?",o:[["Espero alguém perceber e me ensinar",{ini:-2,com:-1}],["Pergunto para quem já trabalha ali como funciona",{com:2,equ:1,ini:1}],["Observo os outros e vou fazendo igual",{ini:1,equ:1}],["Procuro o responsável e peço para me passar o serviço",{com:1,res:1,ini:1}]]},
+{q:"Você pensa em crescer na empresa. Daqui a um ano, onde você se imagina?",o:[["No mesmo cargo, fazendo bem o meu serviço",{res:1}],["Aprendendo outras funções para subir de cargo",{ini:2,lid:1}],["Como encarregado, cuidando de uma equipe",{lid:2,ini:1}],["Ainda não pensei nisso, quero primeiro entrar",{ini:-1}]]},
+{q:"Um colega fez o serviço errado e o encarregado cobrou de você. Você:",o:[["Falo na hora que a culpa não foi minha",{con:-1,equ:-1}],["Assumo, corrijo e depois converso com o colega",{res:2,con:1,equ:1}],["Corrijo sem falar nada para ninguém",{res:1,com:-1}],["Chamo o colega para corrigirmos juntos e explico ao encarregado",{equ:2,com:2,lid:1}]]},
+{q:"Se você fosse encarregado e um funcionário chegasse atrasado toda semana, você:",o:[["Descontava e pronto, sem conversa",{con:-2,lid:1}],["Conversava em particular para entender o motivo e combinava um prazo",{lid:2,com:2,con:1}],["Ignorava, cada um sabe de si",{lid:-2,res:-1}],["Passava o problema para o dono resolver",{lid:-1}]]},
+{q:"O serviço atrasou e o cliente está reclamando alto. Você:",o:[["Respondo no mesmo tom, ninguém grita comigo",{cal:-2,con:-2}],["Escuto, peço desculpa e explico o que vou fazer para resolver",{cal:2,com:2,res:1}],["Saio de perto e deixo outro atender",{cal:-1,res:-1}],["Chamo o responsável e fico junto até resolver",{equ:1,com:1,cal:1}]]},
+{q:"Faltou material para terminar o serviço. Você:",o:[["Paro e espero chegar",{ini:-2}],["Aviso o responsável e adianto outra parte do serviço",{ini:2,res:1,com:1}],["Improviso com o que tem, mesmo fora do padrão",{ini:1,reg:-2}],["Vou atrás de material em outra obra/setor",{ini:2,equ:1}]]},
+{q:"Um colega novo está com dificuldade e atrasando a equipe. Você:",o:[["Deixo ele se virar, eu aprendi sozinho",{equ:-2}],["Ensino o jeito mais rápido e fico de olho",{equ:2,lid:1,com:1}],["Reclamo com o encarregado",{equ:-1}],["Pego a parte dele para adiantar",{equ:1,res:1}]]},
+{q:"O encarregado pediu para fazer algo que você acha perigoso sem equipamento de segurança. Você:",o:[["Faço, ordem é ordem",{reg:-2}],["Explico o risco e peço o equipamento antes de fazer",{reg:2,com:1,cal:1}],["Faço devagar e com cuidado por conta própria",{reg:-1}],["Me recuso e vou embora",{reg:1,con:-1,com:-1}]]},
+{q:"Você errou e ninguém viu. O erro pode aparecer depois. Você:",o:[["Deixo quieto, se aparecer eu vejo",{res:-2}],["Conto para o responsável e já corrijo",{res:2,com:1}],["Corrijo sozinho sem contar",{res:1,com:-1}],["Conto só se perguntarem",{res:-1}]]},
+{q:"Em um dia de muito serviço, com prazo apertado, você prefere:",o:[["Fazer uma coisa de cada vez, sem pressa",{cal:1,ini:-1}],["Organizar a ordem das tarefas e chamar a equipe para dividir",{lid:2,ini:1,res:1}],["Acelerar sozinho para dar conta",{ini:1,equ:-1}],["Fazer o que der e o resto fica para amanhã",{res:-1}]]},
+{q:"Um colega discorda de você na frente de todo mundo. Você:",o:[["Levanto a voz para me impor",{con:-2,cal:-1}],["Ouço, respondo com calma e chamo para conversar depois",{con:2,cal:2,com:1}],["Fico quieto e guardo para mim",{com:-1}],["Peço para o encarregado decidir",{equ:1,lid:-1}]]},
+{q:"Na escala de sábado, você foi escalado de novo e um colega que nunca vai ficou de fora. Você:",o:[["Não vou, e pronto, sem avisar",{res:-2,con:-1}],["Falo com o encarregado mostrando a escala e peço para revezar justo",{com:2,cal:1,res:1}],["Vou, mas fico de cara fechada o dia todo",{cal:-1,equ:-1}],["Troco com outro colega por conta própria sem avisar ninguém",{ini:1,reg:-1}]]},
+{q:"Chegou uma tarefa nova que você nunca fez. Você:",o:[["Digo que não sei e espero ensinarem",{ini:-1,com:1}],["Peço para me mostrarem uma vez e tento fazer",{ini:2,com:1}],["Tento do meu jeito sem perguntar",{ini:1,reg:-1}],["Prefiro ficar nas tarefas que já domino",{ini:-2}]]},
+{q:"O pagamento atrasou dois dias. Você:",o:[["Falto no dia seguinte até pagarem",{res:-2,con:-1}],["Pergunto ao responsável quando cai e continuo trabalhando",{com:2,cal:1,res:1}],["Comento com os colegas para todo mundo cobrar junto",{equ:1,con:-1}],["Não falo nada e fico desanimado",{com:-2}]]},
+{q:"Seu chefe te corrige na frente dos outros. Você:",o:[["Respondo na hora, não aceito desaforo",{con:-2,cal:-1}],["Escuto, corrijo e depois converso em particular se precisar",{cal:2,con:1,com:1}],["Fico remoendo o dia todo",{cal:-1}],["Peço demissão na hora",{cal:-2,res:-1}]]},
+{q:"Você percebe um jeito mais rápido de fazer o serviço. Você:",o:[["Guardo para mim e uso sozinho",{equ:-1,ini:1}],["Mostro para a equipe e para o encarregado",{ini:2,equ:1,lid:1}],["Não mudo nada, sempre foi assim",{ini:-2}],["Uso e só conto se perguntarem",{ini:1,com:-1}]]},
+{q:"Um colega vive encostado no celular enquanto você carrega o serviço dos dois. Você:",o:[["Paro de trabalhar também, não sou bobo",{res:-2,equ:-1}],["Chamo ele na boa para dividir o serviço e, se não mudar, falo com o encarregado",{com:2,con:1,equ:1}],["Falo alto na frente de todo mundo para ele passar vergonha",{con:-2,cal:-1}],["Faço tudo sozinho e guardo raiva",{res:1,cal:-1,com:-1}]]},
+{q:"Um funcionário mais velho te trata com grosseria. Você:",o:[["Devolvo na mesma moeda",{con:-2}],["Não entro na briga e, se continuar, falo com o responsável",{con:2,cal:1,com:1}],["Evito a pessoa e não falo mais nada",{com:-1}],["Junto os colegas contra ele",{con:-1}]]},
+{q:"O encarregado gritou com você por um erro que foi dele, na frente da equipe. Você:",o:[["Grito de volta e largo o serviço",{con:-2,cal:-2,res:-1}],["Seguro a onda na hora e depois mostro para ele, em particular, onde foi o erro",{cal:2,com:2,con:1}],["Aceito calado e fico com raiva por dentro",{cal:-1,com:-1}],["Espalho para a equipe que ele é injusto",{equ:-1,con:-1}]]},
+{q:"Se a empresa oferecer um curso fora do horário para você subir de cargo, você:",o:[["Não vou, meu tempo livre é meu",{ini:-2}],["Vou, é chance de crescer",{ini:2,lid:1}],["Vou se pagarem hora extra",{}],["Penso depois, depende do curso",{ini:-1}]]}
+];
+var token=new URLSearchParams(location.search).get("t");
+var respostas=[],atual=0,dadosCand={};
+if(token){$("tela-candidato").classList.remove("oculto");$("tela-admin").classList.add("oculto");
+ sha256hex(token).then(function(h){return rpc("perfil_validar",{p_token_hash:h});}).then(function(v){
+  if(!v){$("cand-erro").textContent="Link inválido, vencido ou já utilizado. Peça um novo link para a equipe.";$("cand-inicio").querySelector("button").disabled=true;return;}
+  if(v.candidato_nome)$("c-nome").value=v.candidato_nome; if(v.cargo)$("c-cargo").value=v.cargo;
+ }).catch(function(){});}
+function comecar(){
+ var nome=$("c-nome").value.trim(),cpf=$("c-cpf").value.replace(/\D/g,""),fone=$("c-fone").value.trim();
+ if(!nome||cpf.length!==11||!fone){$("cand-erro").textContent="Preencha nome, CPF (11 números) e telefone para começar.";return;}
+ dadosCand={nome:nome,cpf:cpf,telefone:fone,endereco:$("c-end").value.trim(),cargo:$("c-cargo").value.trim(),nascimento:$("c-nasc").value};
+ $("cand-inicio").classList.add("oculto");$("cand-pergunta").classList.remove("oculto");mostrarPergunta();
+}
+function mostrarPergunta(){
+ var p=PERGUNTAS[atual];
+ $("prog-texto").textContent="Pergunta "+(atual+1)+" de "+PERGUNTAS.length;
+ $("prog-barra").style.width=Math.round(atual/PERGUNTAS.length*100)+"%";
+ $("perg-texto").textContent=p.q;
+ $("perg-ops").innerHTML=p.o.map(function(o,i){return '<button class="op'+(respostas[atual]===i?" sel":"")+'" onclick="responder('+i+')">'+esc(o[0])+"</button>";}).join("");
+}
+function responder(i){respostas[atual]=i;if(atual<PERGUNTAS.length-1){atual++;mostrarPergunta();}else enviarRespostas();}
+function voltarPergunta(){if(atual>0){atual--;mostrarPergunta();}}
+function calcularScores(resp){
+ var s={},max={};Object.keys(DIMS).forEach(function(k){s[k]=0;max[k]=0;});
+ PERGUNTAS.forEach(function(p,idx){
+  Object.keys(DIMS).forEach(function(k){var m=0;p.o.forEach(function(o){m=Math.max(m,o[1][k]||0);});max[k]+=m;});
+  var e=p.o[resp[idx]];if(!e)return;
+  Object.keys(e[1]).forEach(function(k){s[k]+=e[1][k];});
+ });
+ var pct={};Object.keys(DIMS).forEach(function(k){pct[k]=max[k]>0?Math.max(0,Math.min(100,Math.round(s[k]/max[k]*100))):50;});
+ return pct;
+}
+function enviarRespostas(){
+ $("cand-pergunta").innerHTML="<h2>Enviando...</h2>";
+ var scores=calcularScores(respostas);
+ sha256hex(token).then(function(h){return rpc("perfil_enviar",{p_token_hash:h,p_nome:dadosCand.nome,p_cpf:dadosCand.cpf,p_dados:dadosCand,p_respostas:respostas,p_scores:scores});})
+ .then(function(){$("cand-pergunta").classList.add("oculto");$("cand-fim").classList.remove("oculto");})
+ .catch(function(e){$("cand-pergunta").innerHTML="<h2>Não consegui enviar</h2><p>"+esc(e.message)+"</p><button onclick='location.reload()'>Tentar de novo</button>";});
+}
+function interpretar(s){
+ var fortes=Object.keys(DIMS).filter(function(k){return s[k]>=65;}).sort(function(a,b){return s[b]-s[a];});
+ var atencao=Object.keys(DIMS).filter(function(k){return s[k]<=35;}).sort(function(a,b){return s[a]-s[b];});
+ var perfil,descricao,comoTratar;
+ if(s.lid>=65&&s.com>=55&&s.con>=50){perfil="Perfil de encarregado / liderança";
+  descricao="Mostra tendência a organizar a equipe, comunicar e resolver situações sem partir para o conflito. Pode render bem cuidando de pessoas e de prazos.";
+  comoTratar="Na entrevista, explore experiências anteriores liderando pessoas e dê exemplos de responsabilidade. Se entrar, experimente com uma equipe pequena e acompanhe de perto no começo.";}
+ else if(s.ini>=65&&s.res>=55){perfil="Perfil de crescimento / iniciativa";
+  descricao="Mostra vontade de aprender, crescer e resolver problemas sem esperar ordem para tudo.";
+  comoTratar="Mostre o caminho de crescimento na empresa e ofereça aprendizado. Combine metas claras para canalizar a iniciativa.";}
+ else if(s.equ>=65&&s.res>=55){perfil="Perfil operacional de equipe (ajudante / execução)";
+  descricao="Tende a trabalhar bem em equipe, cumprir o combinado e executar o serviço com constância.";
+  comoTratar="Explique a rotina com clareza, quem é o encarregado e o que se espera dele no dia a dia. Acompanhamento próximo no início ajuda.";}
+ else if(s.com>=65){perfil="Perfil de comunicação / atendimento";
+  descricao="Tende a se comunicar bem e lidar com pessoas, inclusive em situação de reclamação.";
+  comoTratar="Explore situações de atendimento e de conversa difícil na entrevista. Pode se sair bem onde há contato com cliente e equipe.";}
+ else{perfil="Perfil operacional — acompanhar de perto no início";
+  descricao="Respostas mais reservadas ou mistas. Não indica problema: indica que vale conhecer melhor na conversa e acompanhar de perto nos primeiros dias.";
+  comoTratar="Faça perguntas abertas sobre trabalhos anteriores, rotina e expectativas. Combine regras, horário e quem procurar em caso de dúvida.";}
+ var alertas=[];
+ if(s.con<=35)alertas.push("Tendência a responder conflito no mesmo tom (impulsividade na comunicação). Vale explorar na entrevista como ele lida com cobrança e desentendimento — é comportamento a acompanhar, não diagnóstico.");
+ if(s.reg<=35)alertas.push("Tendência a improvisar fora do padrão ou aceitar risco sem equipamento. Reforce regras de segurança e EPI desde o primeiro dia.");
+ if(s.res<=35)alertas.push("Sinais de baixa constância com horário/compromisso nas respostas. Combine horário e faltas com clareza e registre o combinado.");
+ if(s.cal<=35)alertas.push("Tende a se abalar sob pressão ou cobrança. Prefira correção em particular e instruções claras, uma de cada vez.");
+ if(s.ini<=35)alertas.push("Pouca iniciativa nas respostas: tende a esperar ordem. Funciona melhor com tarefa bem explicada e acompanhamento.");
+ return {perfil:perfil,descricao:descricao,comoTratar:comoTratar,fortes:fortes.map(function(k){return DIMS[k];}),atencao:atencao.map(function(k){return DIMS[k];}),alertas:alertas};
+}
+var adminLogin="",adminHash="",cacheLista=null;
+function entrarAdmin(){
+ var login=$("a-login").value.trim().toLowerCase(),senha=$("a-senha").value;
+ if(!login||!senha){$("admin-erro").textContent="Digite login e senha.";return;}
+ sha256hex(login+"|"+senha).then(function(h){adminLogin=login;adminHash=h;return rpc("perfil_listar",{p_login:login,p_senha_hash:h});})
+ .then(function(r){$("admin-login").classList.add("oculto");$("admin-painel").classList.remove("oculto");mostrarLista(r);})
+ .catch(function(e){$("admin-erro").textContent="Não entrou: "+e.message;});
+}
+function gerarLink(){
+ var tok=Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+ sha256hex(tok).then(function(h){return rpc("perfil_criar_link",{p_login:adminLogin,p_senha_hash:adminHash,p_token_hash:h,p_nome:$("n-nome").value.trim(),p_cargo:$("n-cargo").value.trim()});})
+ .then(function(){var url=location.origin+location.pathname+"?t="+tok;
+  $("link-gerado").innerHTML='<p class="ok">Link individual gerado (vale 30 dias, uso único). Copie e envie ao candidato:</p><input readonly value="'+esc(url)+'" onclick="this.select()"><button class="sec" id="btn-copiar">Copiar link</button><a href="https://wa.me/?text='+encodeURIComponent("Olá! Seja bem-vindo(a)! Preencha rapidinho nossa conversa de boas-vindas neste link: "+url)+'" target="_blank" rel="noopener"><button class="sec">Enviar pelo WhatsApp</button></a>';
+  $("btn-copiar").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(url);};
+  listar();})
+ .catch(function(e){$("link-gerado").innerHTML='<p class="erro">'+esc(e.message)+"</p>";});
+}
+function listar(){rpc("perfil_listar",{p_login:adminLogin,p_senha_hash:adminHash}).then(mostrarLista).catch(function(e){$("lista").innerHTML='<p class="erro">'+esc(e.message)+"</p>";});}
+function mostrarLista(r){
+ cacheLista=r;var res=(r&&r.resultados)||[],links=(r&&r.links)||[];
+ var html="<p class='peq'>"+res.length+" análise(s) concluída(s) · "+links.filter(function(l){return l.status==="aberto";}).length+" link(s) aguardando resposta.</p>";
+ if(!res.length)html+="<p>Nenhuma análise concluída ainda.</p>";
+ html+=res.map(function(x,i){var it=interpretar(x.scores||{});
+  return '<div class="card" style="background:#1b1b1b"><b>'+esc(x.nome)+'</b> <span class="tag">'+esc(it.perfil)+'</span><br><span class="peq">'+esc((x.dados&&x.dados.cargo)||"")+" · "+new Date(x.enviado_em).toLocaleString("pt-BR")+'</span><button class="sec" onclick="verDetalhe('+i+')">Ver resultado explicado</button></div>';}).join("");
+ $("lista").innerHTML=html;
+}
+function verDetalhe(i){
+ var x=cacheLista.resultados[i],s=x.scores||{},it=interpretar(s),d=x.dados||{};
+ var barras=Object.keys(DIMS).map(function(k){return '<div class="dim"><b><span>'+DIMS[k]+'</span><span>'+(s[k]||0)+'%</span></b><div class="bar"><i style="width:'+(s[k]||0)+'%"></i></div></div>';}).join("");
+ $("detalhe").classList.remove("oculto");
+ $("detalhe").innerHTML="<h2>"+esc(x.nome)+"</h2>"+
+  "<p><b>CPF:</b> "+esc(x.cpf)+"<br><b>Telefone:</b> "+esc(d.telefone||"")+"<br><b>Endereço:</b> "+esc(d.endereco||"")+"<br><b>Cargo pretendido:</b> "+esc(d.cargo||"")+"<br><b>Nascimento:</b> "+esc(d.nascimento||"")+"</p>"+
+  "<h2>"+esc(it.perfil)+"</h2><p>"+esc(it.descricao)+"</p>"+barras+
+  "<p><b>Pontos fortes:</b> "+(it.fortes.length?it.fortes.map(function(f){return '<span class="tag">'+esc(f)+"</span>";}).join(""):"—")+"</p>"+
+  "<p><b>Pontos de atenção:</b> "+(it.atencao.length?it.atencao.map(function(f){return '<span class="tag">'+esc(f)+"</span>";}).join(""):"nenhum destaque")+"</p>"+
+  (it.alertas.length?"<ul>"+it.alertas.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>":"")+
+  "<p><b>Como tratar na entrevista:</b> "+esc(it.comoTratar)+"</p>"+
+  '<div class="aviso">Perfil comportamental para apoiar a entrevista. Não é diagnóstico de saúde e não substitui avaliação profissional.</div>'+
+  '<button class="sec" onclick="window.print()">Imprimir / salvar PDF</button>';
+ $("detalhe").scrollIntoView({behavior:"smooth"});
+}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>
