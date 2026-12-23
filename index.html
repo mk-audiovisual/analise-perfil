@@ -73,7 +73,7 @@ li{margin:6px 0;line-height:1.45}footer{flex:0 0 auto;text-align:center;color:#8
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v6</span></header>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v7</span></header>
 <main>
 <section id="tela-candidato" class="oculto">
  <div class="card" id="cand-inicio">
@@ -145,27 +145,27 @@ function rpc(fn,body){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",head
 function sha256hex(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");});}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function $(id){return document.getElementById(id);}
-var DIMS={lid:"Liderança",equ:"Trabalho em equipe",com:"Comunicação",res:"Responsabilidade",cal:"Calma sob pressão",ini:"Iniciativa",reg:"Regras e segurança",con:"Resolver conflito sem agressividade"};
+var DIMS={lid:"Liderança",equ:"Trabalho em equipe",com:"Comunicação",res:"Responsabilidade",cal:"Calma sob pressão",ini:"Iniciativa",reg:"Regras e segurança",con:"Resolver conflito sem agressividade",ope:"Execução / constância no serviço"};
 var PERGUNTAS=[
-{q:"No primeiro dia, ninguém te explicou direito o serviço. O que você faz?",o:[["Espero alguém perceber e me ensinar",{ini:-2,com:-1}],["Pergunto para quem já trabalha ali como funciona",{com:2,equ:1,ini:1}],["Observo os outros e vou fazendo igual",{ini:1,equ:1}],["Procuro o responsável e peço para me passar o serviço",{com:1,res:1,ini:1}]]},
-{q:"Você pensa em crescer na empresa. Daqui a um ano, onde você se imagina?",o:[["No mesmo cargo, fazendo bem o meu serviço",{res:1}],["Aprendendo outras funções para subir de cargo",{ini:2,lid:1}],["Como encarregado, cuidando de uma equipe",{lid:2,ini:1}],["Ainda não pensei nisso, quero primeiro entrar",{ini:-1}]]},
-{q:"Um colega fez o serviço errado e o encarregado cobrou de você. Você:",o:[["Falo na hora que a culpa não foi minha",{con:-1,equ:-1}],["Assumo, corrijo e depois converso com o colega",{res:2,con:1,equ:1}],["Corrijo sem falar nada para ninguém",{res:1,com:-1}],["Chamo o colega para corrigirmos juntos e explico ao encarregado",{equ:2,com:2,lid:1}]]},
+{q:"No primeiro dia, ninguém te explicou direito o serviço. O que você faz?",o:[["Espero alguém perceber e me ensinar",{ini:-2,com:-1}],["Pergunto para quem já trabalha ali como funciona",{com:2,equ:1,ini:1}],["Observo os outros e vou fazendo igual",{ini:1,equ:1,ope:2}],["Procuro o responsável e peço para me passar o serviço",{com:1,res:1,ini:1,ope:1}]]},
+{q:"Você pensa em crescer na empresa. Daqui a um ano, onde você se imagina?",o:[["No mesmo cargo, fazendo bem o meu serviço",{res:2,ope:2}],["Aprendendo outras funções para subir de cargo",{ini:2,lid:1}],["Como encarregado, cuidando de uma equipe",{lid:2,ini:1}],["Ainda não pensei nisso, quero primeiro entrar",{ini:-1,ope:1}]]},
+{q:"Um colega fez o serviço errado e o encarregado cobrou de você. Você:",o:[["Falo na hora que a culpa não foi minha",{con:-1,equ:-1}],["Assumo, corrijo e depois converso com o colega",{res:2,con:1,equ:1,ope:2}],["Corrijo sem falar nada para ninguém",{res:1,com:-1,ope:2}],["Chamo o colega para corrigirmos juntos e explico ao encarregado",{equ:2,com:2,lid:1}]]},
 {q:"Se você fosse encarregado e um funcionário chegasse atrasado toda semana, você:",o:[["Descontava e pronto, sem conversa",{con:-2,lid:1}],["Conversava em particular para entender o motivo e combinava um prazo",{lid:2,com:2,con:1}],["Ignorava, cada um sabe de si",{lid:-2,res:-1}],["Passava o problema para o dono resolver",{lid:-1}]]},
-{q:"O serviço atrasou e o cliente está reclamando alto. Você:",o:[["Respondo no mesmo tom, ninguém grita comigo",{cal:-2,con:-2}],["Escuto, peço desculpa e explico o que vou fazer para resolver",{cal:2,com:2,res:1}],["Saio de perto e deixo outro atender",{cal:-1,res:-1}],["Chamo o responsável e fico junto até resolver",{equ:1,com:1,cal:1}]]},
-{q:"Faltou material para terminar o serviço. Você:",o:[["Paro e espero chegar",{ini:-2}],["Aviso o responsável e adianto outra parte do serviço",{ini:2,res:1,com:1}],["Improviso com o que tem, mesmo fora do padrão",{ini:1,reg:-2}],["Vou atrás de material em outra obra/setor",{ini:2,equ:1}]]},
-{q:"Um colega novo está com dificuldade e atrasando a equipe. Você:",o:[["Deixo ele se virar, eu aprendi sozinho",{equ:-2}],["Ensino o jeito mais rápido e fico de olho",{equ:2,lid:1,com:1}],["Reclamo com o encarregado",{equ:-1}],["Pego a parte dele para adiantar",{equ:1,res:1}]]},
-{q:"O encarregado pediu para fazer algo que você acha perigoso sem equipamento de segurança. Você:",o:[["Faço, ordem é ordem",{reg:-2}],["Explico o risco e peço o equipamento antes de fazer",{reg:2,com:1,cal:1}],["Faço devagar e com cuidado por conta própria",{reg:-1}],["Me recuso e vou embora",{reg:1,con:-1,com:-1}]]},
-{q:"Você errou e ninguém viu. O erro pode aparecer depois. Você:",o:[["Deixo quieto, se aparecer eu vejo",{res:-2}],["Conto para o responsável e já corrijo",{res:2,com:1}],["Corrijo sozinho sem contar",{res:1,com:-1}],["Conto só se perguntarem",{res:-1}]]},
-{q:"Em um dia de muito serviço, com prazo apertado, você prefere:",o:[["Fazer uma coisa de cada vez, sem pressa",{cal:1,ini:-1}],["Organizar a ordem das tarefas e chamar a equipe para dividir",{lid:2,ini:1,res:1}],["Acelerar sozinho para dar conta",{ini:1,equ:-1}],["Fazer o que der e o resto fica para amanhã",{res:-1}]]},
-{q:"Um colega discorda de você na frente de todo mundo. Você:",o:[["Levanto a voz para me impor",{con:-2,cal:-1}],["Ouço, respondo com calma e chamo para conversar depois",{con:2,cal:2,com:1}],["Fico quieto e guardo para mim",{com:-1}],["Peço para o encarregado decidir",{equ:1,lid:-1}]]},
-{q:"Na escala de sábado, você foi escalado de novo e um colega que nunca vai ficou de fora. Você:",o:[["Não vou, e pronto, sem avisar",{res:-2,con:-1}],["Falo com o encarregado mostrando a escala e peço para revezar justo",{com:2,cal:1,res:1}],["Vou, mas fico de cara fechada o dia todo",{cal:-1,equ:-1}],["Troco com outro colega por conta própria sem avisar ninguém",{ini:1,reg:-1}]]},
-{q:"Chegou uma tarefa nova que você nunca fez. Você:",o:[["Digo que não sei e espero ensinarem",{ini:-1,com:1}],["Peço para me mostrarem uma vez e tento fazer",{ini:2,com:1}],["Tento do meu jeito sem perguntar",{ini:1,reg:-1}],["Prefiro ficar nas tarefas que já domino",{ini:-2}]]},
-{q:"O pagamento atrasou dois dias. Você:",o:[["Falto no dia seguinte até pagarem",{res:-2,con:-1}],["Pergunto ao responsável quando cai e continuo trabalhando",{com:2,cal:1,res:1}],["Comento com os colegas para todo mundo cobrar junto",{equ:1,con:-1}],["Não falo nada e fico desanimado",{com:-2}]]},
-{q:"Seu chefe te corrige na frente dos outros. Você:",o:[["Respondo na hora, não aceito desaforo",{con:-2,cal:-1}],["Escuto, corrijo e depois converso em particular se precisar",{cal:2,con:1,com:1}],["Fico remoendo o dia todo",{cal:-1}],["Peço demissão na hora",{cal:-2,res:-1}]]},
-{q:"Você percebe um jeito mais rápido de fazer o serviço. Você:",o:[["Guardo para mim e uso sozinho",{equ:-1,ini:1}],["Mostro para a equipe e para o encarregado",{ini:2,equ:1,lid:1}],["Não mudo nada, sempre foi assim",{ini:-2}],["Uso e só conto se perguntarem",{ini:1,com:-1}]]},
-{q:"Um colega vive encostado no celular enquanto você carrega o serviço dos dois. Você:",o:[["Paro de trabalhar também, não sou bobo",{res:-2,equ:-1}],["Chamo ele na boa para dividir o serviço e, se não mudar, falo com o encarregado",{com:2,con:1,equ:1}],["Falo alto na frente de todo mundo para ele passar vergonha",{con:-2,cal:-1}],["Faço tudo sozinho e guardo raiva",{res:1,cal:-1,com:-1}]]},
-{q:"Um funcionário mais velho te trata com grosseria. Você:",o:[["Devolvo na mesma moeda",{con:-2}],["Não entro na briga e, se continuar, falo com o responsável",{con:2,cal:1,com:1}],["Evito a pessoa e não falo mais nada",{com:-1}],["Junto os colegas contra ele",{con:-1}]]},
-{q:"O encarregado gritou com você por um erro que foi dele, na frente da equipe. Você:",o:[["Grito de volta e largo o serviço",{con:-2,cal:-2,res:-1}],["Seguro a onda na hora e depois mostro para ele, em particular, onde foi o erro",{cal:2,com:2,con:1}],["Aceito calado e fico com raiva por dentro",{cal:-1,com:-1}],["Espalho para a equipe que ele é injusto",{equ:-1,con:-1}]]},
+{q:"O serviço atrasou e o cliente está reclamando alto. Você:",o:[["Respondo no mesmo tom, ninguém grita comigo",{cal:-2,con:-2}],["Escuto, peço desculpa e explico o que vou fazer para resolver",{cal:2,com:2,res:1}],["Saio de perto e deixo outro atender",{cal:-1,res:-1}],["Chamo o responsável e fico junto até resolver",{equ:1,com:1,cal:1,ope:1}]]},
+{q:"Faltou material para terminar o serviço. Você:",o:[["Paro e espero chegar",{ini:-2}],["Aviso o responsável e adianto outra parte do serviço",{ini:2,res:1,com:1,ope:2}],["Improviso com o que tem, mesmo fora do padrão",{ini:1,reg:-2,ope:1}],["Vou atrás de material em outra obra/setor",{ini:2,equ:1,ope:2}]]},
+{q:"Um colega novo está com dificuldade e atrasando a equipe. Você:",o:[["Deixo ele se virar, eu aprendi sozinho",{equ:-2}],["Ensino o jeito mais rápido e fico de olho",{equ:2,lid:1,com:1}],["Reclamo com o encarregado",{equ:-1}],["Pego a parte dele para adiantar",{equ:2,res:2,ope:2}]]},
+{q:"O encarregado pediu para fazer algo que você acha perigoso sem equipamento de segurança. Você:",o:[["Faço, ordem é ordem",{reg:-2}],["Explico o risco e peço o equipamento antes de fazer",{reg:2,com:1,cal:1,ope:1}],["Faço devagar e com cuidado por conta própria",{reg:-1,ope:2,cal:1}],["Me recuso e vou embora",{reg:1,con:-1,com:-1}]]},
+{q:"Você errou e ninguém viu. O erro pode aparecer depois. Você:",o:[["Deixo quieto, se aparecer eu vejo",{res:-2}],["Conto para o responsável e já corrijo",{res:2,com:1,ope:2}],["Corrijo sozinho sem contar",{res:1,com:-1,ope:2}],["Conto só se perguntarem",{res:-1}]]},
+{q:"Em um dia de muito serviço, com prazo apertado, você prefere:",o:[["Fazer uma coisa de cada vez, sem pressa",{cal:1,ini:-1,ope:2,res:1}],["Organizar a ordem das tarefas e chamar a equipe para dividir",{lid:2,ini:1,res:1}],["Acelerar sozinho para dar conta",{ini:1,equ:-1,ope:2,res:1}],["Fazer o que der e o resto fica para amanhã",{res:-1}]]},
+{q:"Um colega discorda de você na frente de todo mundo. Você:",o:[["Levanto a voz para me impor",{con:-2,cal:-1}],["Ouço, respondo com calma e chamo para conversar depois",{con:2,cal:2,com:1}],["Fico quieto e guardo para mim",{com:-1,ope:1,cal:1}],["Peço para o encarregado decidir",{equ:1,lid:-1}]]},
+{q:"Na escala de sábado, você foi escalado de novo e um colega que nunca vai ficou de fora. Você:",o:[["Não vou, e pronto, sem avisar",{res:-2,con:-1}],["Falo com o encarregado mostrando a escala e peço para revezar justo",{com:2,cal:1,res:1}],["Vou, mas fico de cara fechada o dia todo",{cal:-1,equ:-1,ope:2,res:1}],["Troco com outro colega por conta própria sem avisar ninguém",{ini:1,reg:-1}]]},
+{q:"Chegou uma tarefa nova que você nunca fez. Você:",o:[["Digo que não sei e espero ensinarem",{ini:-1,com:1}],["Peço para me mostrarem uma vez e tento fazer",{ini:2,com:1,ope:2}],["Tento do meu jeito sem perguntar",{ini:1,reg:-1,ope:2}],["Prefiro ficar nas tarefas que já domino",{ini:-2,ope:2,res:1}]]},
+{q:"O pagamento atrasou dois dias. Você:",o:[["Falto no dia seguinte até pagarem",{res:-2,con:-1}],["Pergunto ao responsável quando cai e continuo trabalhando",{com:2,cal:1,res:1,ope:2}],["Comento com os colegas para todo mundo cobrar junto",{equ:1,con:-1}],["Não falo nada e fico desanimado",{com:-2}]]},
+{q:"Seu chefe te corrige na frente dos outros. Você:",o:[["Respondo na hora, não aceito desaforo",{con:-2,cal:-1}],["Escuto, corrijo e depois converso em particular se precisar",{cal:2,con:1,com:1,ope:1}],["Fico remoendo o dia todo",{cal:-1}],["Peço demissão na hora",{cal:-2,res:-1}]]},
+{q:"Você percebe um jeito mais rápido de fazer o serviço. Você:",o:[["Guardo para mim e uso sozinho",{equ:-1,ini:1}],["Mostro para a equipe e para o encarregado",{ini:2,equ:1,lid:1}],["Não mudo nada, sempre foi assim",{ini:-2}],["Uso e só conto se perguntarem",{ini:1,com:-1,ope:1}]]},
+{q:"Um colega vive encostado no celular enquanto você carrega o serviço dos dois. Você:",o:[["Paro de trabalhar também, não sou bobo",{res:-2,equ:-1}],["Chamo ele na boa para dividir o serviço e, se não mudar, falo com o encarregado",{com:2,con:1,equ:1}],["Falo alto na frente de todo mundo para ele passar vergonha",{con:-2,cal:-1}],["Faço tudo sozinho e guardo raiva",{res:1,cal:-1,com:-1,ope:2}]]},
+{q:"Um funcionário mais velho te trata com grosseria. Você:",o:[["Devolvo na mesma moeda",{con:-2}],["Não entro na briga e, se continuar, falo com o responsável",{con:2,cal:1,com:1}],["Evito a pessoa e não falo mais nada",{com:-1,ope:1}],["Junto os colegas contra ele",{con:-1}]]},
+{q:"O encarregado gritou com você por um erro que foi dele, na frente da equipe. Você:",o:[["Grito de volta e largo o serviço",{con:-2,cal:-2,res:-1}],["Seguro a onda na hora e depois mostro para ele, em particular, onde foi o erro",{cal:2,com:2,con:1}],["Aceito calado e fico com raiva por dentro",{cal:-1,com:-1,ope:1}],["Espalho para a equipe que ele é injusto",{equ:-1,con:-1}]]},
 {q:"Se a empresa oferecer um curso fora do horário para você subir de cargo, você:",o:[["Não vou, meu tempo livre é meu",{ini:-2}],["Vou, é chance de crescer",{ini:2,lid:1}],["Vou se pagarem hora extra",{}],["Penso depois, depende do curso",{ini:-1}]]}
 ];
 var token=new URLSearchParams(location.search).get("t");
@@ -217,21 +217,38 @@ function interpretar(s){
  var fortes=Object.keys(DIMS).filter(function(k){return s[k]>=65;}).sort(function(a,b){return s[b]-s[a];});
  var atencao=Object.keys(DIMS).filter(function(k){return s[k]<=35;}).sort(function(a,b){return s[a]-s[b];});
  var perfil,descricao,comoTratar;
- if(s.lid>=65&&s.com>=55&&s.con>=50){perfil="Perfil de encarregado / liderança";
-  descricao="Mostra tendência a organizar a equipe, comunicar e resolver situações sem partir para o conflito. Pode render bem cuidando de pessoas e de prazos.";
-  comoTratar="Na entrevista, explore experiências anteriores liderando pessoas e dê exemplos de responsabilidade. Se entrar, experimente com uma equipe pequena e acompanhe de perto no começo.";}
- else if(s.ini>=65&&s.res>=55){perfil="Perfil de crescimento / iniciativa";
-  descricao="Mostra vontade de aprender, crescer e resolver problemas sem esperar ordem para tudo.";
-  comoTratar="Mostre o caminho de crescimento na empresa e ofereça aprendizado. Combine metas claras para canalizar a iniciativa.";}
- else if(s.equ>=65&&s.res>=55){perfil="Perfil operacional de equipe (ajudante / execução)";
-  descricao="Tende a trabalhar bem em equipe, cumprir o combinado e executar o serviço com constância.";
-  comoTratar="Explique a rotina com clareza, quem é o encarregado e o que se espera dele no dia a dia. Acompanhamento próximo no início ajuda.";}
- else if(s.com>=65){perfil="Perfil de comunicação / atendimento";
-  descricao="Tende a se comunicar bem e lidar com pessoas, inclusive em situação de reclamação.";
-  comoTratar="Explore situações de atendimento e de conversa difícil na entrevista. Pode se sair bem onde há contato com cliente e equipe.";}
- else{perfil="Perfil operacional — acompanhar de perto no início";
-  descricao="Respostas mais reservadas ou mistas. Não indica problema: indica que vale conhecer melhor na conversa e acompanhar de perto nos primeiros dias.";
+ // Direcionamento por perfil mais forte (não cascata): ajudante/operacional pontua
+ // pela execução/constância, mesmo sem liderança. Resultados antigos sem "ope"
+ // estimam a execução por responsabilidade+equipe.
+ var ope=(s.ope==null?Math.round(((s.res||0)+(s.equ||0))/2):s.ope);
+ var papeis=[
+  {nome:"Perfil de encarregado / liderança",nota:Math.round(.45*(s.lid||0)+.15*(s.com||0)+.15*(s.con||0)+.15*(s.ini||0)+.1*(s.res||0)),ok:(s.lid||0)>=50,
+   descricao:"Mostra tendência a organizar a equipe, comunicar e resolver situações sem partir para o conflito. Pode render bem cuidando de pessoas e de prazos.",
+   comoTratar:"Na entrevista, explore experiências anteriores liderando pessoas e dê exemplos de responsabilidade. Se entrar, experimente com uma equipe pequena e acompanhe de perto no começo."},
+  {nome:"Perfil de ajudante / operacional de equipe",nota:Math.round(.35*ope+.3*(s.equ||0)+.25*(s.res||0)+.1*(s.cal||0)),ok:ope>=40,
+   descricao:"Direcionamento: ajudante / operacional de equipe. Tende a executar o serviço, ajudar os colegas e cumprir o combinado, sem buscar comandar a equipe.",
+   comoTratar:"Explique a rotina com clareza, quem é o encarregado e o que se espera dele no dia a dia. Acompanhamento próximo no início e tarefa bem definida ajudam a render."},
+  {nome:"Perfil operacional autônomo / execução",nota:Math.round(.45*ope+.25*(s.res||0)+.2*(s.ini||0)+.1*(s.cal||0)),ok:ope>=45,
+   descricao:"Direcionamento: operacional autônomo. Tende a pegar o serviço e fazer, com constância, preferindo executar a comandar ou atender público.",
+   comoTratar:"Combine padrão, prazo e como conferir o serviço pronto. Dê autonomia com checagem nos pontos importantes."},
+  {nome:"Perfil de crescimento / iniciativa",nota:Math.round(.45*(s.ini||0)+.2*(s.lid||0)+.2*(s.res||0)+.15*(s.com||0)),ok:(s.ini||0)>=50,
+   descricao:"Mostra vontade de aprender, crescer e resolver problemas sem esperar ordem para tudo.",
+   comoTratar:"Mostre o caminho de crescimento na empresa e ofereça aprendizado. Combine metas claras para canalizar a iniciativa."},
+  {nome:"Perfil de comunicação / atendimento",nota:Math.round(.35*(s.com||0)+.2*(s.cal||0)+.2*(s.con||0)+.15*(s.equ||0)+.1*(s.lid||0)),ok:(s.com||0)>=50&&(s.lid||0)<65,
+   descricao:"Tende a se comunicar bem e lidar com pessoas, inclusive em situação de reclamação.",
+   comoTratar:"Explore situações de atendimento e de conversa difícil na entrevista. Pode se sair bem onde há contato com cliente e equipe."},
+  {nome:"Perfil operacional cuidadoso / regras e segurança",nota:Math.round(.25*(s.reg||0)+.25*(s.res||0)+.2*(s.cal||0)+.3*ope),ok:(s.reg||0)>=50&&ope>=35&&(s.cal||0)>=60&&(s.con||0)>=50,
+   descricao:"Direcionamento: operacional cuidadoso. Valoriza regra, segurança e fazer do jeito certo, bom para serviço que exige atenção e padrão.",
+   comoTratar:"Reforce procedimentos e EPI, mostre o padrão esperado e valorize o cuidado. Evite improvisação fora do padrão."}
+ ];
+ papeis.sort(function(a,b){return b.nota-a.nota;});
+ var escolhido=papeis.filter(function(x){return x.ok;})[0];
+ if(!escolhido||escolhido.nota<45){perfil="Perfil operacional — acompanhar de perto no início";
+  descricao="Respostas mais reservadas ou mistas, sem direcionamento forte para encarregado, ajudante ou atendimento. Não indica problema: vale conhecer melhor na conversa e acompanhar de perto nos primeiros dias.";
   comoTratar="Faça perguntas abertas sobre trabalhos anteriores, rotina e expectativas. Combine regras, horário e quem procurar em caso de dúvida.";}
+ else{perfil=escolhido.nome;descricao=escolhido.descricao;comoTratar=escolhido.comoTratar;
+  var segundo=papeis.filter(function(x){return x.ok&&x!==escolhido;})[0];
+  if(segundo&&escolhido.nota-segundo.nota<=12)descricao+=" Também combina com: "+segundo.nome.replace("Perfil ","").toLowerCase()+".";}
  var alertas=[];
  if(s.con<=35)alertas.push("Tendência a responder conflito no mesmo tom (impulsividade na comunicação). Vale explorar na entrevista como ele lida com cobrança e desentendimento — é comportamento a acompanhar, não diagnóstico.");
  if(s.reg<=35)alertas.push("Tendência a improvisar fora do padrão ou aceitar risco sem equipamento. Reforce regras de segurança e EPI desde o primeiro dia.");
