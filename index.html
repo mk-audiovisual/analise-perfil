@@ -31,7 +31,7 @@ li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v1</span></header>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v2</span></header>
 <main>
 <section id="tela-candidato" class="oculto">
  <div class="card" id="cand-inicio">
@@ -60,15 +60,8 @@ li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13
  </div>
 </section>
 <section id="tela-admin">
- <div class="card" id="admin-login">
-  <h2>Área do administrador</h2>
-  <p class="peq">Entre com o login de administrador da Central MK para gerar link de candidato e ver os resultados.</p>
-  <label>Login</label><input id="a-login" autocomplete="username">
-  <label>Senha</label><input id="a-senha" type="password" autocomplete="current-password">
-  <button onclick="entrarAdmin()">Entrar</button>
-  <div class="erro" id="admin-erro"></div>
- </div>
- <div class="oculto" id="admin-painel">
+ <div id="admin-painel">
+  <div class="aviso" style="margin-bottom:14px">🔓 Painel sem login, do jeito pedido: abre direto. <b>Limite:</b> quem tiver o endereço deste painel também entra e vê os resultados — não compartilhe este endereço. Compartilhe só o link individual do candidato.</div>
   <div class="card">
    <h2>Gerar link do candidato</h2>
    <label>Nome do candidato (opcional)</label><input id="n-nome">
@@ -183,24 +176,17 @@ function interpretar(s){
  if(s.ini<=35)alertas.push("Pouca iniciativa nas respostas: tende a esperar ordem. Funciona melhor com tarefa bem explicada e acompanhamento.");
  return {perfil:perfil,descricao:descricao,comoTratar:comoTratar,fortes:fortes.map(function(k){return DIMS[k];}),atencao:atencao.map(function(k){return DIMS[k];}),alertas:alertas};
 }
-var adminLogin="",adminHash="",cacheLista=null;
-function entrarAdmin(){
- var login=$("a-login").value.trim().toLowerCase(),senha=$("a-senha").value;
- if(!login||!senha){$("admin-erro").textContent="Digite login e senha.";return;}
- sha256hex(login+"|"+senha).then(function(h){adminLogin=login;adminHash=h;return rpc("perfil_listar",{p_login:login,p_senha_hash:h});})
- .then(function(r){$("admin-login").classList.add("oculto");$("admin-painel").classList.remove("oculto");mostrarLista(r);})
- .catch(function(e){$("admin-erro").textContent="Não entrou: "+e.message;});
-}
+var cacheLista=null;
 function gerarLink(){
  var tok=Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
- sha256hex(tok).then(function(h){return rpc("perfil_criar_link",{p_login:adminLogin,p_senha_hash:adminHash,p_token_hash:h,p_nome:$("n-nome").value.trim(),p_cargo:$("n-cargo").value.trim()});})
+ sha256hex(tok).then(function(h){return rpc("perfil_criar_link_aberto",{p_token_hash:h,p_nome:$("n-nome").value.trim(),p_cargo:$("n-cargo").value.trim()});})
  .then(function(){var url=location.origin+location.pathname+"?t="+tok;
   $("link-gerado").innerHTML='<p class="ok">Link individual gerado (vale 30 dias, uso único). Copie e envie ao candidato:</p><input readonly value="'+esc(url)+'" onclick="this.select()"><button class="sec" id="btn-copiar">Copiar link</button><a href="https://wa.me/?text='+encodeURIComponent("Olá! Seja bem-vindo(a)! Preencha rapidinho nossa conversa de boas-vindas neste link: "+url)+'" target="_blank" rel="noopener"><button class="sec">Enviar pelo WhatsApp</button></a>';
   $("btn-copiar").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(url);};
   listar();})
  .catch(function(e){$("link-gerado").innerHTML='<p class="erro">'+esc(e.message)+"</p>";});
 }
-function listar(){rpc("perfil_listar",{p_login:adminLogin,p_senha_hash:adminHash}).then(mostrarLista).catch(function(e){$("lista").innerHTML='<p class="erro">'+esc(e.message)+"</p>";});}
+function listar(){rpc("perfil_listar_aberto",{}).then(mostrarLista).catch(function(e){$("lista").innerHTML='<p class="erro">Não consegui carregar a lista: '+esc(e.message)+". Se acabou de atualizar, falta rodar o SQL da v2 no Supabase.</p>";});}
 function mostrarLista(r){
  cacheLista=r;var res=(r&&r.resultados)||[],links=(r&&r.links)||[];
  var html="<p class='peq'>"+res.length+" análise(s) concluída(s) · "+links.filter(function(l){return l.status==="aberto";}).length+" link(s) aguardando resposta.</p>";
@@ -224,6 +210,7 @@ function verDetalhe(i){
   '<button class="sec" onclick="window.print()">Imprimir / salvar PDF</button>';
  $("detalhe").scrollIntoView({behavior:"smooth"});
 }
+if(!token)listar();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 </script>
 </body>
