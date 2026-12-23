@@ -27,11 +27,23 @@ button.sec{background:#262626;color:#e8c85a;border:1px solid #c9a227}
 .erro{color:#ff8a8a;min-height:20px;margin-top:8px}.ok{color:#9be29b}
 .oculto{display:none}.peq{font-size:13px;color:#bbb;line-height:1.5}
 li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13px;padding:20px}
+#perg-texto{cursor:pointer}
+body.admin main{max-width:1180px}
+#tela-admin{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+#admin-menu{position:sticky;top:14px;background:#161616;border:1px solid #333;border-radius:16px;padding:14px}
+#admin-menu h2{font-size:16px}
+#admin-menu button{text-align:left;background:#262626;color:#f5f0e1;border:1px solid #444;margin-top:8px;padding:13px}
+#admin-menu button.ativo{background:#c9a227;color:#111;border-color:#c9a227}
+.acoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.acoes button{margin-top:10px;padding:12px 8px;font-size:14px}
+button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
+@media(max-width:860px){#tela-admin{display:block}#admin-menu{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px;margin-bottom:14px}#admin-menu h2{display:none}#admin-menu button{width:auto;white-space:nowrap;margin:0;padding:11px 14px}.acoes{grid-template-columns:1fr}}
+@media print{header,footer,#admin-menu,#tela-candidato,.acoes,button{display:none!important}body{background:#fff;color:#111}main{max-width:none}.card{border:0;background:#fff;color:#111}h2{color:#111}.aviso{background:#fff;color:#111}}
 .tag{display:inline-block;background:#2b2410;border:1px solid #c9a227;color:#e8c85a;border-radius:16px;padding:2px 10px;margin:2px;font-size:13px}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v2</span></header>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v3</span></header>
 <main>
 <section id="tela-candidato" class="oculto">
  <div class="card" id="cand-inicio">
@@ -49,7 +61,7 @@ li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13
  </div>
  <div class="card oculto" id="cand-pergunta">
   <p class="peq" id="prog-texto"></p><div class="bar"><i id="prog-barra" style="width:0%"></i></div>
-  <h2 id="perg-texto" style="margin-top:16px"></h2>
+  <h2 id="perg-texto" style="margin-top:16px" onclick="ouvirPergunta()" title="Toque para ouvir a pergunta e as opções">🔊 <span id="perg-texto-txt"></span></h2><p class="peq">Toque na pergunta para ouvir de novo.</p>
   <div id="perg-ops"></div>
   <button class="sec" onclick="voltarPergunta()">Voltar</button>
  </div>
@@ -60,24 +72,29 @@ li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13
  </div>
 </section>
 <section id="tela-admin">
+ <nav id="admin-menu"><h2>Administração</h2>
+  <button class="ativo" onclick="irAdmin('admin-gerar',this)">🔗 Gerar link</button>
+  <button onclick="irAdmin('admin-resultados',this)">👥 Candidatos e resultados</button>
+  <button onclick="irAdmin('admin-info',this)">ℹ️ Informações</button>
+ </nav>
  <div id="admin-painel">
   <div class="aviso" style="margin-bottom:14px">🔓 Painel sem login, do jeito pedido: abre direto. <b>Limite:</b> quem tiver o endereço deste painel também entra e vê os resultados — não compartilhe este endereço. Compartilhe só o link individual do candidato.</div>
-  <div class="card">
+  <div class="card" id="admin-gerar">
    <h2>Gerar link do candidato</h2>
    <label>Nome do candidato (opcional)</label><input id="n-nome">
    <label>Cargo / vaga (opcional)</label><input id="n-cargo">
    <button onclick="gerarLink()">Gerar link individual</button>
    <div id="link-gerado"></div>
   </div>
-  <div class="card">
+  <div class="card" id="admin-resultados">
    <h2>Candidatos e resultados</h2>
    <button class="sec" onclick="listar()">Atualizar lista</button>
    <div id="lista" style="margin-top:12px"></div>
   </div>
   <div class="card oculto" id="detalhe"></div>
+  <div class="card" id="admin-info"><h2>Informações</h2><div class="aviso">⚠️ Esta análise mostra <b>perfil comportamental para a entrevista</b> (jeito de trabalhar, comunicar e lidar com situações). Ele <b>não é diagnóstico de saúde</b>, não avalia doença nem deficiência e <b>não substitui avaliação profissional</b>. A decisão de contratação deve considerar a entrevista, a experiência e as exigências reais da vaga.</div></div>
  </div>
 </section>
-<div class="aviso">⚠️ Esta análise mostra <b>perfil comportamental para a entrevista</b> (jeito de trabalhar, comunicar e lidar com situações). Ele <b>não é diagnóstico de saúde</b>, não avalia doença nem deficiência e <b>não substitui avaliação profissional</b>. A decisão de contratação deve considerar a entrevista, a experiência e as exigências reais da vaga.</div>
 </main>
 <footer>Desenvolvedor: Claudinho Maceió · MK APPs</footer>
 <script>
@@ -112,6 +129,10 @@ var PERGUNTAS=[
 ];
 var token=new URLSearchParams(location.search).get("t");
 var respostas=[],atual=0,dadosCand={};
+var audioAtual=null;
+function tocarAudio(src){try{if(audioAtual){audioAtual.pause();audioAtual.currentTime=0;}audioAtual=new Audio(src);var pr=audioAtual.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+function ouvirPergunta(){tocarAudio("audio/pergunta-"+String(atual+1).padStart(2,"0")+".mp3");}
+function pararAudio(){if(audioAtual){audioAtual.pause();audioAtual.currentTime=0;}}
 if(token){$("tela-candidato").classList.remove("oculto");$("tela-admin").classList.add("oculto");
  sha256hex(token).then(function(h){return rpc("perfil_validar",{p_token_hash:h});}).then(function(v){
   if(!v){$("cand-erro").textContent="Link inválido, vencido ou já utilizado. Peça um novo link para a equipe.";$("cand-inicio").querySelector("button").disabled=true;return;}
@@ -127,8 +148,9 @@ function mostrarPergunta(){
  var p=PERGUNTAS[atual];
  $("prog-texto").textContent="Pergunta "+(atual+1)+" de "+PERGUNTAS.length;
  $("prog-barra").style.width=Math.round(atual/PERGUNTAS.length*100)+"%";
- $("perg-texto").textContent=p.q;
+ $("perg-texto-txt").textContent=p.q;
  $("perg-ops").innerHTML=p.o.map(function(o,i){return '<button class="op'+(respostas[atual]===i?" sel":"")+'" onclick="responder('+i+')">'+esc(o[0])+"</button>";}).join("");
+ ouvirPergunta();
 }
 function responder(i){respostas[atual]=i;if(atual<PERGUNTAS.length-1){atual++;mostrarPergunta();}else enviarRespostas();}
 function voltarPergunta(){if(atual>0){atual--;mostrarPergunta();}}
@@ -143,10 +165,11 @@ function calcularScores(resp){
  return pct;
 }
 function enviarRespostas(){
+ pararAudio();
  $("cand-pergunta").innerHTML="<h2>Enviando...</h2>";
  var scores=calcularScores(respostas);
  sha256hex(token).then(function(h){return rpc("perfil_enviar",{p_token_hash:h,p_nome:dadosCand.nome,p_cpf:dadosCand.cpf,p_dados:dadosCand,p_respostas:respostas,p_scores:scores});})
- .then(function(){$("cand-pergunta").classList.add("oculto");$("cand-fim").classList.remove("oculto");})
+ .then(function(){$("cand-pergunta").classList.add("oculto");$("cand-fim").classList.remove("oculto");tocarAudio("audio/final.mp3");})
  .catch(function(e){$("cand-pergunta").innerHTML="<h2>Não consegui enviar</h2><p>"+esc(e.message)+"</p><button onclick='location.reload()'>Tentar de novo</button>";});
 }
 function interpretar(s){
@@ -177,6 +200,10 @@ function interpretar(s){
  return {perfil:perfil,descricao:descricao,comoTratar:comoTratar,fortes:fortes.map(function(k){return DIMS[k];}),atencao:atencao.map(function(k){return DIMS[k];}),alertas:alertas};
 }
 var cacheLista=null;
+function irAdmin(id,btn){document.querySelectorAll("#admin-menu button").forEach(function(b){b.classList.remove("ativo");});if(btn)btn.classList.add("ativo");var el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+function imprimirResultado(i){verDetalhe(i);setTimeout(function(){window.print();},350);}
+function apagarResultado(i){var x=cacheLista.resultados[i];if(!confirm("Apagar de vez o resultado de "+x.nome+"? Isso limpa do servidor e não tem volta."))return;rpc("perfil_apagar_aberto",{p_id:x.id,p_tipo:"resultado"}).then(function(){$("detalhe").classList.add("oculto");listar();}).catch(function(e){alert("Não consegui apagar: "+e.message+" (se acabou de atualizar, falta rodar o SQL da v3)");});}
+function apagarLink(id,nome){if(!confirm("Apagar de vez o link de "+(nome||"candidato")+"? Isso limpa do servidor e não tem volta."))return;rpc("perfil_apagar_aberto",{p_id:id,p_tipo:"link"}).then(listar).catch(function(e){alert("Não consegui apagar: "+e.message+" (se acabou de atualizar, falta rodar o SQL da v3)");});}
 function gerarLink(){
  var tok=Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
  sha256hex(tok).then(function(h){return rpc("perfil_criar_link_aberto",{p_token_hash:h,p_nome:$("n-nome").value.trim(),p_cargo:$("n-cargo").value.trim()});})
@@ -192,10 +219,14 @@ function mostrarLista(r){
  var html="<p class='peq'>"+res.length+" análise(s) concluída(s) · "+links.filter(function(l){return l.status==="aberto";}).length+" link(s) aguardando resposta.</p>";
  if(!res.length)html+="<p>Nenhuma análise concluída ainda.</p>";
  html+=res.map(function(x,i){var it=interpretar(x.scores||{});
-  return '<div class="card" style="background:#1b1b1b"><b>'+esc(x.nome)+'</b> <span class="tag">'+esc(it.perfil)+'</span><br><span class="peq">'+esc((x.dados&&x.dados.cargo)||"")+" · "+new Date(x.enviado_em).toLocaleString("pt-BR")+'</span><button class="sec" onclick="verDetalhe('+i+')">Ver resultado explicado</button></div>';}).join("");
+  return '<div class="card" style="background:#1b1b1b"><b>'+esc(x.nome)+'</b> <span class="tag">'+esc(it.perfil)+'</span><br><span class="peq">'+esc((x.dados&&x.dados.cargo)||"")+" · "+new Date(x.enviado_em).toLocaleString("pt-BR")+'</span><div class="acoes"><button class="sec" onclick="verDetalhe('+i+')">Ver resultado</button><button class="sec" onclick="imprimirResultado('+i+')">🖨️ Imprimir / PDF</button><button class="perigo" onclick="apagarResultado('+i+')">🗑️ Apagar</button></div></div>';}).join("");
+ var pend=links.filter(function(l){return l.status==="aberto";});
+ if(pend.length)html+="<h2 style='margin-top:18px'>Links aguardando resposta</h2>"+pend.map(function(l){return '<div class="card" style="background:#1b1b1b"><b>'+esc(l.candidato_nome||"Candidato")+'</b> <span class="peq">'+esc(l.cargo||"")+" · "+new Date(l.criado_em).toLocaleString("pt-BR")+'</span><button class="perigo" onclick="apagarLink(\''+l.id+'\',\''+esc(l.candidato_nome||"candidato").replace(/'/g,"")+'\')">🗑️ Apagar link</button></div>';}).join("");
  $("lista").innerHTML=html;
 }
+var detalheAtual=0;
 function verDetalhe(i){
+ detalheAtual=i;
  var x=cacheLista.resultados[i],s=x.scores||{},it=interpretar(s),d=x.dados||{};
  var barras=Object.keys(DIMS).map(function(k){return '<div class="dim"><b><span>'+DIMS[k]+'</span><span>'+(s[k]||0)+'%</span></b><div class="bar"><i style="width:'+(s[k]||0)+'%"></i></div></div>';}).join("");
  $("detalhe").classList.remove("oculto");
@@ -207,10 +238,10 @@ function verDetalhe(i){
   (it.alertas.length?"<ul>"+it.alertas.map(function(a){return "<li>"+esc(a)+"</li>";}).join("")+"</ul>":"")+
   "<p><b>Como tratar na entrevista:</b> "+esc(it.comoTratar)+"</p>"+
   '<div class="aviso">Perfil comportamental para apoiar a entrevista. Não é diagnóstico de saúde e não substitui avaliação profissional.</div>'+
-  '<button class="sec" onclick="window.print()">Imprimir / salvar PDF</button>';
+  '<div class="acoes"><button class="sec" onclick="window.print()">🖨️ Imprimir / gerar PDF</button><button class="perigo" onclick="apagarResultado(detalheAtual)">🗑️ Apagar resultado</button></div>';
  $("detalhe").scrollIntoView({behavior:"smooth"});
 }
-if(!token)listar();
+if(!token){document.body.classList.add("admin");listar();}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 </script>
 </body>
