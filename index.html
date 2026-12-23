@@ -43,7 +43,7 @@ button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v4</span></header>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v5</span></header>
 <main>
 <section id="tela-candidato" class="oculto">
  <div class="card" id="cand-inicio">
@@ -76,6 +76,7 @@ button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
   <button class="ativo" onclick="irAdmin('admin-gerar',this)">🔗 Gerar link</button>
   <button onclick="irAdmin('admin-resultados',this)">👥 Candidatos e resultados</button>
   <button onclick="irAdmin('admin-info',this)">ℹ️ Informações</button>
+  <button onclick="irAdmin('admin-tutorial',this)">▶ Aprenda comigo</button>
  </nav>
  <div id="admin-painel">
   <div class="aviso" style="margin-bottom:14px">🔓 Painel sem login, do jeito pedido: abre direto. <b>Limite:</b> quem tiver o endereço deste painel também entra e vê os resultados — não compartilhe este endereço. Compartilhe só o link individual do candidato.</div>
@@ -92,6 +93,17 @@ button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
    <div id="lista" style="margin-top:12px"></div>
   </div>
   <div class="card oculto" id="detalhe"></div>
+  <div class="card" id="admin-tutorial"><h2>▶ Aprenda comigo — tutorial do administrador</h2>
+   <p>Assista ao vídeo: ele mostra, na tela real do sistema e apontando cada botão, como criar o link do candidato, como enviar, como ver o resultado e as notas, como imprimir ou gerar o PDF e como apagar para limpar o servidor.</p>
+   <video controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000" src="tutorial-analise-perfil.mp4"></video>
+   <ol>
+    <li><b>Criar o link:</b> no menu, toque em <b>Gerar link</b>, informe nome e cargo (opcional) e toque no botão dourado <b>Gerar link individual</b>. O link vale 30 dias e é de uso único.</li>
+    <li><b>Enviar:</b> toque em <b>Copiar link</b> ou <b>Enviar pelo WhatsApp</b>. Envie só o link individual ao candidato — nunca o endereço deste painel.</li>
+    <li><b>Ver o resultado:</b> quando o candidato terminar, o perfil chega automaticamente em <b>Candidatos e resultados</b>. Toque em <b>Atualizar lista</b> e em <b>Ver resultado</b>.</li>
+    <li><b>Ler as notas:</b> o resultado mostra os dados do candidato, o perfil identificado e as notas de liderança, equipe, comunicação, responsabilidade, calma sob pressão, iniciativa, regras e segurança e resolução de conflitos, com pontos fortes, atenção e como tratar na entrevista.</li>
+    <li><b>Imprimir / PDF:</b> toque em <b>Imprimir / gerar PDF</b> no resultado.</li>
+    <li><b>Apagar:</b> toque em <b>Apagar</b> e confirme para limpar do servidor. Apagar não tem volta.</li>
+   </ol></div>
   <div class="card" id="admin-info"><h2>Informações</h2><div class="aviso">⚠️ Esta análise mostra <b>perfil comportamental para a entrevista</b> (jeito de trabalhar, comunicar e lidar com situações). Ele <b>não é diagnóstico de saúde</b>, não avalia doença nem deficiência e <b>não substitui avaliação profissional</b>. A decisão de contratação deve considerar a entrevista, a experiência e as exigências reais da vaga.</div></div>
  </div>
 </section>
