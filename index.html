@@ -25,7 +25,7 @@ button.sec{background:#262626;color:#e8c85a;border:1px solid #c9a227}
 .dim{margin:10px 0}.dim b{display:flex;justify-content:space-between;font-size:14px}
 .aviso{background:#241d08;border:1px solid #c9a227;border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
 .erro{color:#ff8a8a;min-height:20px;margin-top:8px}.ok{color:#9be29b}
-.oculto{display:none}.peq{font-size:13px;color:#bbb;line-height:1.5}
+.oculto{display:none!important}.peq{font-size:13px;color:#bbb;line-height:1.5}
 li{margin:6px 0;line-height:1.5}footer{text-align:center;color:#999;font-size:13px;padding:20px}
 #perg-texto{cursor:pointer}
 body.admin main{max-width:1180px}
@@ -43,7 +43,7 @@ button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v3</span></header>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v4</span></header>
 <main>
 <section id="tela-candidato" class="oculto">
  <div class="card" id="cand-inicio">
@@ -133,7 +133,7 @@ var audioAtual=null;
 function tocarAudio(src){try{if(audioAtual){audioAtual.pause();audioAtual.currentTime=0;}audioAtual=new Audio(src);var pr=audioAtual.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
 function ouvirPergunta(){tocarAudio("audio/pergunta-"+String(atual+1).padStart(2,"0")+".mp3");}
 function pararAudio(){if(audioAtual){audioAtual.pause();audioAtual.currentTime=0;}}
-if(token){$("tela-candidato").classList.remove("oculto");$("tela-admin").classList.add("oculto");
+if(token){$("tela-candidato").classList.remove("oculto");var adm=$("tela-admin");if(adm)adm.remove();
  sha256hex(token).then(function(h){return rpc("perfil_validar",{p_token_hash:h});}).then(function(v){
   if(!v){$("cand-erro").textContent="Link inválido, vencido ou já utilizado. Peça um novo link para a equipe.";$("cand-inicio").querySelector("button").disabled=true;return;}
   if(v.candidato_nome)$("c-nome").value=v.candidato_nome; if(v.cargo)$("c-cargo").value=v.cargo;
@@ -208,8 +208,9 @@ function gerarLink(){
  var tok=Array.from(crypto.getRandomValues(new Uint8Array(24))).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
  sha256hex(tok).then(function(h){return rpc("perfil_criar_link_aberto",{p_token_hash:h,p_nome:$("n-nome").value.trim(),p_cargo:$("n-cargo").value.trim()});})
  .then(function(){var url=location.origin+location.pathname+"?t="+tok;
-  $("link-gerado").innerHTML='<p class="ok">Link individual gerado (vale 30 dias, uso único). Copie e envie ao candidato:</p><input readonly value="'+esc(url)+'" onclick="this.select()"><button class="sec" id="btn-copiar">Copiar link</button><a href="https://wa.me/?text='+encodeURIComponent("Olá! Seja bem-vindo(a)! Preencha rapidinho nossa conversa de boas-vindas neste link: "+url)+'" target="_blank" rel="noopener"><button class="sec">Enviar pelo WhatsApp</button></a>';
+  $("link-gerado").innerHTML='<p class="ok">Link individual gerado (vale 30 dias, uso único). Copie e envie ao candidato:</p><input readonly value="'+esc(url)+'" onclick="this.select()"><button class="sec" id="btn-copiar">Copiar link</button><button class="sec" id="btn-whats">Enviar pelo WhatsApp</button>';
   $("btn-copiar").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(url);};
+  $("btn-whats").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent("Olá! Seja bem-vindo(a)! Preencha rapidinho nossa conversa de boas-vindas neste link: "+url),"_blank");};
   listar();})
  .catch(function(e){$("link-gerado").innerHTML='<p class="erro">'+esc(e.message)+"</p>";});
 }
