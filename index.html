@@ -33,6 +33,16 @@ button.perigo{background:#3a1414;color:#ffb3b3;border:1px solid #a33}
 .oculto{display:none!important}.peq{font-size:13px;color:#bbb;line-height:1.45}
 li{margin:6px 0;line-height:1.45}footer{flex:0 0 auto;text-align:center;color:#8f8f8f;font-size:12px;padding:5px 10px 7px}
 #perg-texto{cursor:pointer}
+@keyframes entradaSuave{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.entrada-suave{animation:entradaSuave .7s ease both}
+.saudacao{display:flex;flex-direction:column;justify-content:center;text-align:center;animation:entradaSuave .8s ease both}
+.saudacao-logo{width:84px;height:84px;border-radius:22px;margin:0 auto 14px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.saudacao-eyebrow{margin:0 0 6px;color:#cbbd8d;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.saudacao h2{font-size:clamp(28px,6vw,40px);line-height:1.12;margin:0 0 12px}
+.saudacao-texto{font-size:clamp(16px,2.6vw,19px);line-height:1.6;margin:0 auto 10px;max-width:560px}
+.saudacao .peq{max-width:520px;margin:4px auto 8px}
+.saudacao button{max-width:520px;margin-left:auto;margin-right:auto;width:100%}
+@media(prefers-reduced-motion:reduce){.saudacao,.entrada-suave{animation:none}}
 #tela-candidato{height:100%;min-height:0}#tela-candidato>.card{height:100%;overflow-y:auto;scrollbar-width:thin}
 #tela-admin{height:100%;min-height:0;display:grid;grid-template-columns:222px minmax(0,1fr);gap:14px;align-items:stretch}
 #admin-menu{background:linear-gradient(180deg,#191919,#111);border:1px solid #383838;border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
@@ -73,20 +83,30 @@ li{margin:6px 0;line-height:1.45}footer{flex:0 0 auto;text-align:center;color:#8
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v8</span></header>
+<header><img src="icon-192.png" alt="MK"><h1>MK APPs — Análise de Perfil Comportamental</h1><span class="selo">v9</span></header>
 <main>
 <section id="tela-candidato" class="oculto">
- <div class="card" id="cand-inicio">
-  <h2>Seja bem-vindo(a) 👋</h2>
-  <p>Que bom ter você aqui! Antes da nossa conversa, queremos te conhecer um pouquinho melhor: como você gosta de trabalhar, se comunicar e lidar com o dia a dia. Responda com calma, do seu jeito — não existe resposta certa ou errada.</p>
-  <p class="peq">São 24 perguntinhas rápidas, tipo uma conversa. No final aparece a confirmação. Fica tranquilo(a): é só para a gente se conhecer melhor.</p>
+ <div class="card saudacao" id="cand-saudacao">
+  <img class="saudacao-logo" src="icon-192.png" alt="MK">
+  <p class="saudacao-eyebrow">Que bom ter você aqui</p>
+  <h2 id="saudacao-titulo">Olá! Seja bem-vindo(a) 👋</h2>
+  <p class="saudacao-texto">É um <b>prazer</b> receber você. Fique à vontade e respire com calma: antes da nossa conversa, queremos conhecer um pouquinho do seu jeito de trabalhar e de lidar com o dia a dia.</p>
+  <p class="peq">São 24 perguntinhas rápidas, tipo uma conversa tranquila. Não existe resposta certa ou errada — responda do seu jeito, sem pressa.</p>
+  <button class="sec" onclick="ouvirSaudacao()">🔊 Ouvir as boas-vindas</button>
+  <button id="btn-continuar-saudacao" onclick="continuarSaudacao()">Continuar com calma</button>
+  <div class="erro" id="saudacao-erro"></div>
+ </div>
+ <div class="card oculto" id="cand-inicio">
+  <h2>Vamos nos conhecer 🙂</h2>
+  <p>Preencha seus dados com calma, do seu jeito. Depois começamos a nossa conversa — sem pressa e sem resposta certa ou errada.</p>
+  <p class="peq">São 24 perguntinhas rápidas. No final aparece a confirmação de que suas respostas chegaram.</p>
   <label>Nome completo *</label><input id="c-nome" autocomplete="name">
   <label>CPF *</label><input id="c-cpf" inputmode="numeric" placeholder="000.000.000-00">
   <label>Telefone / WhatsApp *</label><input id="c-fone" inputmode="tel">
   <label>Endereço (rua, número, bairro, cidade)</label><input id="c-end">
   <label>Cargo pretendido</label><input id="c-cargo">
   <label>Data de nascimento</label><input id="c-nasc" type="date">
-  <button onclick="comecar()">Começar</button>
+  <button onclick="comecar()">Começar a conversa</button>
   <div class="erro" id="cand-erro"></div>
  </div>
  <div class="card oculto" id="cand-pergunta">
@@ -251,10 +271,22 @@ var audioAtual=null;
 function tocarAudio(src){try{if(audioAtual){audioAtual.pause();audioAtual.currentTime=0;}audioAtual=new Audio(src);var pr=audioAtual.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
 function ouvirPergunta(){if(perguntaAtual)tocarAudio("audio/pergunta-"+String(perguntaAtual.id).padStart(2,"0")+".mp3");}
 function pararAudio(){if(audioAtual){audioAtual.pause();audioAtual.currentTime=0;}}
+function saudacaoPorHora(){var h=new Date().getHours();
+ if(h>=5&&h<12)return{texto:"Bom dia",audio:"audio/saudacao-bom-dia.mp3"};
+ if(h>=12&&h<18)return{texto:"Boa tarde",audio:"audio/saudacao-boa-tarde.mp3"};
+ return{texto:"Boa noite",audio:"audio/saudacao-boa-noite.mp3"};}
+function aplicarSaudacao(nome){var s=saudacaoPorHora();var primeiro=nome?String(nome).trim().split(/\s+/)[0]:"";
+ $("saudacao-titulo").textContent=s.texto+(primeiro?", "+primeiro:"")+"! Seja bem-vindo(a) 👋";}
+function ouvirSaudacao(){tocarAudio(saudacaoPorHora().audio);}
+function continuarSaudacao(){pararAudio();$("cand-saudacao").classList.add("oculto");
+ var ini=$("cand-inicio");ini.classList.remove("oculto");ini.classList.add("entrada-suave");}
 if(token){$("tela-candidato").classList.remove("oculto");var adm=$("tela-admin");if(adm)adm.remove();
+ aplicarSaudacao("");setTimeout(ouvirSaudacao,700);
  sha256hex(token).then(function(h){return rpc("perfil_validar",{p_token_hash:h});}).then(function(v){
-  if(!v){$("cand-erro").textContent="Link inválido, vencido ou já utilizado. Peça um novo link para a equipe.";$("cand-inicio").querySelector("button").disabled=true;return;}
-  if(v.candidato_nome)$("c-nome").value=v.candidato_nome; if(v.cargo)$("c-cargo").value=v.cargo;
+  if(!v){var msg="Link inválido, vencido ou já utilizado. Peça um novo link para a equipe.";
+   $("saudacao-erro").textContent=msg;$("cand-erro").textContent=msg;
+   $("btn-continuar-saudacao").disabled=true;$("cand-inicio").querySelector("button").disabled=true;return;}
+  if(v.candidato_nome){$("c-nome").value=v.candidato_nome;aplicarSaudacao(v.candidato_nome);} if(v.cargo)$("c-cargo").value=v.cargo;
  }).catch(function(){});}
 function comecar(){
  var nome=$("c-nome").value.trim(),cpf=$("c-cpf").value.replace(/\D/g,""),fone=$("c-fone").value.trim();
@@ -290,7 +322,7 @@ function calcularScores(){
  var pct={};Object.keys(DIMS).forEach(function(k){pct[k]=max[k]>0?Math.max(0,Math.min(100,Math.round(s[k]/max[k]*100))):50;});
  var cons=consistencia(sessao.feitas,sessao.resp);
  var inicio=sessao.feitas.slice(0,8);
- pct._meta={versao:8,consistencia:cons.indice,paresConsistencia:cons.pares,contradicoes:cons.contradicoes,
+ pct._meta={versao:9,consistencia:cons.indice,paresConsistencia:cons.pares,contradicoes:cons.contradicoes,
   perfilInicio:PERFIL_NOME[rankingPerfil(inicio,sessao.resp)[0].k],
   perfilFinal:PERFIL_NOME[rankingPerfil(sessao.feitas,sessao.resp)[0].k],
   linha:[8,16,24].map(function(n){return PERFIL_NOME[rankingPerfil(sessao.feitas.slice(0,n),sessao.resp)[0].k];}),
